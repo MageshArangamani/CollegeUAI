@@ -1,0 +1,33 @@
+<div class="page">
+  <section class="chat-shell">
+    <header class="chat-header">
+      <p class="eyebrow">CollegeU</p>
+    </header>
+
+    <div class="messages">
+      @for (message of messages(); track $index) {
+        <div class="message" [class.user]="message.sender === 'user'" [class.bot]="message.sender === 'bot'">
+          <span>{{ message.text }}</span>
+        </div>
+      }
+    </div>
+
+    @if (error()) {
+      <div class="error">{{ error() }}</div>
+    }
+
+    <form class="composer" (ngSubmit)="sendMessage()">
+      <input
+        type="text"
+        name="message"
+        [ngModel]="input()"
+        (ngModelChange)="input.set($event)"
+        placeholder="Type a message"
+        autocomplete="off"
+      />
+      <button type="submit" [disabled]="sending()">
+        {{ sending() ? 'Sending...' : 'Send' }}
+      </button>
+    </form>
+  </section>
+</div>
